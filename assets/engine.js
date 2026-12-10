@@ -421,7 +421,7 @@
         });
 
         out += '\n## Что получится\n\n';
-        out += '- Проект: `' + d.project_name + '` (Laravel + SQLite + Blade).\n';
+        out += '- Проект: `' + d.project_name + '` (Laravel 10 + MySQL + Blade, запуск через OpenServer).\n';
         out += '- Объект заявки: «' + d.object_singular + '» — ' + d.object_options + '.\n';
         out += '- Статусы: «' + d.status_new + '» → «' + d.status_assigned + '» → «' + d.status_done + '».\n';
         out += '- Оплата: ' + d.pay_1 + ' / ' + d.pay_2 + '.\n';
@@ -488,10 +488,10 @@
         });
 
         out += '## Как развернуть архив\n\n';
-        out += '1. Создайте проект: `composer create-project laravel/laravel ' + d.slug + '`.\n';
-        out += '2. Распакуйте архив в папку проекта, подтвердив замену файлов.\n';
-        out += '3. Выполните команды из главы 1, затем `php artisan migrate:fresh --seed`.\n';
-        out += '4. Запустите `php artisan serve` и откройте http://127.0.0.1:8000.\n';
+        out += '1. Положите каркас Laravel 10 в папку домена OpenServer (документ-рут — public) и распакуйте архив поверх, подтвердив замену файлов.\n';
+        out += '2. Создайте в phpMyAdmin базу `' + d.slug + '` (пользователь root, пароль пустой).\n';
+        out += '3. В .env задайте DB_DATABASE=' + d.slug + ', затем `php artisan migrate --seed`.\n';
+        out += '4. Откройте домен OpenServer в браузере.\n';
 
         return out;
     }
